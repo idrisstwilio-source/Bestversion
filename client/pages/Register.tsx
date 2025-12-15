@@ -176,8 +176,8 @@ export default function Register() {
       setLoading(true);
       let resp: Response | null = null;
       try {
-        const base = (import.meta as any).env?.VITE_API_BASE || window.location.origin;
-        const url = `${base.replace(/\/$/, '')}/api/register`;
+        const url = getApiUrl("/api/register");
+        console.log("Registering user at:", url);
         resp = await fetch(url, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
