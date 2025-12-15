@@ -169,9 +169,7 @@ export default function Compte() {
         return;
       }
 
-      const base =
-        (import.meta as any).env?.VITE_API_BASE || window.location.origin;
-      const url = `${base.replace(/\/$/, "")}/api/user`;
+      const url = getApiUrl("/api/user");
       const resp = await fetch(url, {
         method: "PATCH",
         credentials: "same-origin",
@@ -220,9 +218,7 @@ export default function Compte() {
       }
 
       const payload = { id, tutor: tutorPayload };
-      const base =
-        (import.meta as any).env?.VITE_API_BASE || window.location.origin;
-      const url = `${base.replace(/\/$/, "")}/api/user`;
+      const url = getApiUrl("/api/user");
       const resp = await fetch(url, {
         method: "PATCH",
         credentials: "same-origin",
