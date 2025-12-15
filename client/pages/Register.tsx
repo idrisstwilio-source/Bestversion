@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import MainLayout from "@/components/layout/MainLayout";
 import { useEffect, useState } from "react";
 import { t } from "@/lib/i18n";
+import { getApiUrl } from "@/lib/api";
 
 type Draft = {
   id: string;
