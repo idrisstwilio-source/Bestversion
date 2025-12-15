@@ -36,9 +36,7 @@ export default function Compte() {
           // offline - skip
           return;
         }
-        const base =
-          (import.meta as any).env?.VITE_API_BASE || window.location.origin;
-        const url = `${base.replace(/\/$/, "")}/api/user?id=${encodeURIComponent(id)}`;
+        const url = `${getApiUrl("/api/user")}?id=${encodeURIComponent(id)}`;
         const resp = await fetch(url, { credentials: "same-origin" });
         if (!resp.ok) {
           console.warn("Non-ok response from /api/user", resp.status);
