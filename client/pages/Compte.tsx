@@ -61,9 +61,7 @@ export default function Compte() {
         return;
       }
       try {
-        const base =
-          (import.meta as any).env?.VITE_API_BASE || window.location.origin;
-        const url = `${base.replace(/\/$/, "")}/api/score`;
+        const url = getApiUrl("/api/score");
         const resp = await fetch(url, { credentials: "same-origin" });
         if (!resp.ok) {
           console.warn("Non-ok response from /api/score", resp.status);
