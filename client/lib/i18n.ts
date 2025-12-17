@@ -348,6 +348,10 @@ const translations: Record<
     role_label: "الدور: {role}",
     edit_tutor_label: "تعديل بيانات الولي",
     guardian_info_title: "معلومات الولي (إن وجدت)",
+    first_name_bilingual: "الاسم الأول / Prénom",
+    last_name_bilingual: "اللقب / Nom",
+    tutor_first_name_bilingual: "اسم الولي الأول / Prénom Tuteur",
+    tutor_last_name_bilingual: "لقب الولي / Nom Tuteur",
   },
 };
 
