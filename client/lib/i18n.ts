@@ -176,6 +176,10 @@ const translations: Record<
     role_label: "Rôle: {role}",
     edit_tutor_label: "Modifier le tuteur",
     guardian_info_title: "Informations du tuteur (si applicable)",
+    first_name_bilingual: "Prénom / الاسم الأول",
+    last_name_bilingual: "Nom / اللقب",
+    tutor_first_name_bilingual: "Prénom Tuteur / اسم الولي الأول",
+    tutor_last_name_bilingual: "Nom Tuteur / لقب الولي",
   },
   ar: {
     welcome_title: "مرحبا بكم في بوابة SHM",
