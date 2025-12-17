@@ -3,6 +3,7 @@ import QRCode from 'qrcode.react';
 import JSZip from 'jszip';
 import { Download } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import { downloadFile } from '@/lib/mobile-download';
 
 interface QRCodeDownloadProps {
   userId: string;
