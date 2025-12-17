@@ -176,6 +176,10 @@ const translations: Record<
     role_label: "Rôle: {role}",
     edit_tutor_label: "Modifier le tuteur",
     guardian_info_title: "Informations du tuteur (si applicable)",
+    first_name_bilingual: "Prénom / الاسم الأول",
+    last_name_bilingual: "Nom / اللقب",
+    tutor_first_name_bilingual: "Prénom Tuteur / اسم الولي الأول",
+    tutor_last_name_bilingual: "Nom Tuteur / لقب الولي",
   },
   ar: {
     welcome_title: "مرحبا بكم في بوابة SHM",
@@ -344,6 +348,10 @@ const translations: Record<
     role_label: "الدور: {role}",
     edit_tutor_label: "تعديل بيانات الولي",
     guardian_info_title: "معلومات الولي (إن وجدت)",
+    first_name_bilingual: "الاسم الأول / Prénom",
+    last_name_bilingual: "اللقب / Nom",
+    tutor_first_name_bilingual: "اسم الولي الأول / Prénom Tuteur",
+    tutor_last_name_bilingual: "لقب الولي / Nom Tuteur",
   },
 };
 
