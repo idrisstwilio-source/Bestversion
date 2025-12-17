@@ -119,3 +119,76 @@
     white-space: pre;
   }
 }
+
+/* Mobile-specific optimizations */
+@layer components {
+  /* Ensure buttons have adequate touch targets (minimum 44x44px) */
+  button,
+  [role="button"],
+  .btn {
+    @apply min-h-12 transition-colors;
+  }
+
+  /* Prevent text selection on interactive elements */
+  button,
+  [role="button"],
+  a {
+    @apply select-none;
+  }
+
+  /* Fix iOS font size auto-zoom on input focus */
+  input,
+  textarea,
+  select {
+    @apply text-base;
+  }
+
+  /* Improve mobile scrolling performance */
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Mobile-friendly form inputs */
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="password"],
+  textarea {
+    @apply text-base px-4 py-3 rounded-lg;
+  }
+
+  /* Improve spacing on mobile for readability */
+  @media (max-width: 640px) {
+    body {
+      @apply text-base;
+    }
+
+    h1 {
+      @apply text-2xl;
+    }
+
+    h2 {
+      @apply text-xl;
+    }
+
+    /* Add safe area padding for devices with notches */
+    body {
+      padding-left: max(12px, env(safe-area-inset-left));
+      padding-right: max(12px, env(safe-area-inset-right));
+      padding-bottom: max(12px, env(safe-area-inset-bottom));
+    }
+
+    /* Ensure full width on mobile */
+    .container {
+      @apply w-full;
+    }
+  }
+
+  /* Improve QR code visibility on small screens */
+  @media (max-width: 480px) {
+    canvas {
+      @apply max-w-full;
+    }
+  }
+}
