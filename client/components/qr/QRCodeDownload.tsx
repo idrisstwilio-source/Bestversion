@@ -59,15 +59,7 @@ Instructions:
 
           // Generate and download ZIP
           zip.generateAsync({ type: 'blob' }).then((content) => {
-            const url = URL.createObjectURL(content);
-            const link = document.createElement('a');
-            link.href = url;
-            link.download = `infos-${userId}.zip`;
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-            URL.revokeObjectURL(url);
-
+            downloadFile(content, `infos-${userId}.zip`);
             toast({
               title: 'Succès',
               description: 'Fichier téléchargé avec succès',
