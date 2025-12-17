@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import QRCode from 'qrcode.react';
+import { QRCode } from 'qrcode.react';
 import JSZip from 'jszip';
 import { Download } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
