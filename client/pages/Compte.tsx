@@ -259,14 +259,14 @@ export default function Compte() {
         <div className="mt-6">
           <div className="rounded-lg bg-white p-6 shadow">
             <h2 className="text-lg font-semibold mb-4 flex items-center justify-between">
-              {t('account_details')}
+              {t("account_details")}
               <div>
                 {!editingBasic ? (
                   <button
                     onClick={() => setEditingBasic(true)}
                     className="text-sm text-violet-600"
                   >
-                    {t('edit_button_text')}
+                    {t("edit_button_text")}
                   </button>
                 ) : (
                   <>
@@ -274,7 +274,7 @@ export default function Compte() {
                       onClick={saveBasic}
                       className="text-sm text-white bg-violet-600 px-3 py-1 rounded"
                     >
-                      {t('save_button')}
+                      {t("save_button")}
                     </button>
                     <button
                       onClick={() => {
@@ -283,7 +283,7 @@ export default function Compte() {
                       }}
                       className="ml-2 text-sm"
                     >
-                      {t('cancel_button_text')}
+                      {t("cancel_button_text")}
                     </button>
                   </>
                 )}
@@ -292,7 +292,9 @@ export default function Compte() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
-                <p className="text-sm text-slate-500">{t('first_name_bilingual')}</p>
+                <p className="text-sm text-slate-500">
+                  {t("first_name_bilingual")}
+                </p>
                 {!editingBasic ? (
                   <p className="font-medium">
                     {(displayUser as any).prenom || firstName || "—"}
@@ -307,7 +309,9 @@ export default function Compte() {
                   />
                 )}
 
-                <p className="text-sm text-slate-500 mt-3">{t('last_name_bilingual')}</p>
+                <p className="text-sm text-slate-500 mt-3">
+                  {t("last_name_bilingual")}
+                </p>
                 {!editingBasic ? (
                   <p className="font-medium">
                     {(displayUser as any).nom || lastName || "—"}
@@ -333,7 +337,7 @@ export default function Compte() {
                 <p className="text-sm text-slate-500 mt-3">Niche</p>
                 <p className="font-medium">{displayUser.niche_id || "—"}</p>
 
-                <p className="text-sm text-slate-500 mt-3">{t('cin_label')}</p>
+                <p className="text-sm text-slate-500 mt-3">{t("cin_label")}</p>
                 {!editingBasic ? (
                   <p className="font-medium">
                     {(displayUser as any).cin || "—"}
@@ -354,7 +358,7 @@ export default function Compte() {
                 </p>
 
                 <p className="text-sm text-slate-500 mt-3">
-                  {t('phone_label_member')}
+                  {t("phone_label_member")}
                 </p>
                 {!editingBasic ? (
                   <p className="font-medium">
@@ -383,7 +387,7 @@ export default function Compte() {
                         onClick={() => setEditingTutor(true)}
                         className="text-sm text-violet-600"
                       >
-                        {t('edit_button_text')} le tuteur
+                        {t("edit_button_text")} le tuteur
                       </button>
                     ) : (
                       <>
@@ -391,20 +395,22 @@ export default function Compte() {
                           onClick={saveTutor}
                           className="text-sm text-white bg-violet-600 px-3 py-1 rounded"
                         >
-                          {t('save_button')}
+                          {t("save_button")}
                         </button>
                         <button
                           onClick={() => setEditingTutor(false)}
                           className="ml-2 text-sm"
                         >
-                          {t('cancel_button_text')}
+                          {t("cancel_button_text")}
                         </button>
                       </>
                     )}
                   </div>
 
                   <div className="mt-2">
-                    <p className="text-sm text-slate-500">{t('tutor_first_name_bilingual')}</p>
+                    <p className="text-sm text-slate-500">
+                      {t("tutor_first_name_bilingual")}
+                    </p>
                     {!editingTutor ? (
                       <p className="font-medium">
                         {(displayUser as any).tutor?.prenom || "—"}
@@ -422,7 +428,9 @@ export default function Compte() {
                       />
                     )}
 
-                    <p className="text-sm text-slate-500 mt-3">{t('tutor_last_name_bilingual')}</p>
+                    <p className="text-sm text-slate-500 mt-3">
+                      {t("tutor_last_name_bilingual")}
+                    </p>
                     {!editingTutor ? (
                       <p className="font-medium">
                         {(displayUser as any).tutor?.nom || "—"}
@@ -459,7 +467,7 @@ export default function Compte() {
                     )}
 
                     <p className="text-sm text-slate-500 mt-3">
-                      {t('phone_label_tutor')}
+                      {t("phone_label_tutor")}
                     </p>
                     {!editingTutor ? (
                       <p className="font-medium">
@@ -526,18 +534,20 @@ export default function Compte() {
 
         {/* Sections - support temporarily hidden */}
         <div className="mt-6 space-y-2">
-          <h2 className="font-semibold">{t('sections')}</h2>
+          <h2 className="font-semibold">{t("sections")}</h2>
           <ul className="grid md:grid-cols-3 gap-2">
             <li className="p-3 bg-white rounded shadow">
-              <Link to="/activites">{t('my_activities')}</Link>
+              <Link to="/activites">{t("my_activities")}</Link>
             </li>
             <li className="p-3 bg-white rounded shadow">
-              <Link to="/membres">{t('my_evaluations')}</Link>
+              <Link to="/membres">{t("my_evaluations")}</Link>
             </li>
             <li className="p-3 bg-white rounded shadow">
-              <Link to="/marketplace">{t('my_purchases')}</Link>
+              <Link to="/marketplace">{t("my_purchases")}</Link>
             </li>
-            <li className="p-3 bg-white rounded shadow">{t('notifications')}</li>
+            <li className="p-3 bg-white rounded shadow">
+              {t("notifications")}
+            </li>
           </ul>
         </div>
       </section>

@@ -71,7 +71,8 @@ export default function CompteCree() {
 
               {role && (
                 <p className="text-sm text-slate-600 mb-4">
-                  Rôle: <span className="font-semibold text-slate-800">{role}</span>
+                  Rôle:{" "}
+                  <span className="font-semibold text-slate-800">{role}</span>
                 </p>
               )}
 
@@ -124,7 +125,8 @@ export default function CompteCree() {
         {/* Info Section */}
         <div className="mt-8 p-4 bg-blue-50 border border-blue-200 rounded-lg">
           <p className="text-sm text-blue-800">
-            <span className="font-semibold">Important:</span> Gardez votre ID en sécurité. Vous en aurez besoin pour accéder à votre compte.
+            <span className="font-semibold">Important:</span> Gardez votre ID en
+            sécurité. Vous en aurez besoin pour accéder à votre compte.
           </p>
         </div>
 

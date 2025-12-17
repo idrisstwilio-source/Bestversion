@@ -5,7 +5,7 @@
 
 export async function downloadFile(
   blob: Blob,
-  filename: string
+  filename: string,
 ): Promise<void> {
   const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
   const isAndroid = /Android/.test(navigator.userAgent);
@@ -33,13 +33,13 @@ async function downloadFileIOS(blob: Blob, filename: string): Promise<void> {
       if (navigator.canShare({ files: [file] })) {
         await navigator.share({
           files: [file],
-          title: 'Télécharger',
+          title: "Télécharger",
           text: `Télécharger ${filename}`,
         });
         return;
       }
     } catch (error) {
-      console.log('Share API failed, falling back to standard download');
+      console.log("Share API failed, falling back to standard download");
     }
   }
 
@@ -54,7 +54,7 @@ function downloadFileStandard(blob: Blob, filename: string): void {
   const url = URL.createObjectURL(blob);
 
   // Create a temporary link element
-  const link = document.createElement('a');
+  const link = document.createElement("a");
   link.href = url;
   link.download = filename;
 
@@ -65,7 +65,7 @@ function downloadFileStandard(blob: Blob, filename: string): void {
     link.click();
   } catch (error) {
     // Fallback: Use window.open for iOS
-    window.open(url, '_blank');
+    window.open(url, "_blank");
   }
 
   // Cleanup
@@ -79,20 +79,20 @@ function downloadFileStandard(blob: Blob, filename: string): void {
  * Get the appropriate MIME type for the blob
  */
 export function getMimeType(filename: string): string {
-  const ext = filename.split('.').pop()?.toLowerCase();
+  const ext = filename.split(".").pop()?.toLowerCase();
 
   const mimeTypes: Record<string, string> = {
-    zip: 'application/zip',
-    png: 'image/png',
-    jpg: 'image/jpeg',
-    jpeg: 'image/jpeg',
-    pdf: 'application/pdf',
-    txt: 'text/plain',
-    json: 'application/json',
-    csv: 'text/csv',
+    zip: "application/zip",
+    png: "image/png",
+    jpg: "image/jpeg",
+    jpeg: "image/jpeg",
+    pdf: "application/pdf",
+    txt: "text/plain",
+    json: "application/json",
+    csv: "text/csv",
   };
 
-  return mimeTypes[ext || ''] || 'application/octet-stream';
+  return mimeTypes[ext || ""] || "application/octet-stream";
 }
 
 /**
@@ -100,9 +100,9 @@ export function getMimeType(filename: string): string {
  */
 export function canDownload(): boolean {
   return (
-    typeof window !== 'undefined' &&
-    typeof URL !== 'undefined' &&
-    typeof Blob !== 'undefined'
+    typeof window !== "undefined" &&
+    typeof URL !== "undefined" &&
+    typeof Blob !== "undefined"
   );
 }
 
@@ -110,11 +110,11 @@ export function canDownload(): boolean {
  * Format file size for display
  */
 export function formatFileSize(bytes: number): string {
-  if (bytes === 0) return '0 Bytes';
+  if (bytes === 0) return "0 Bytes";
 
   const k = 1024;
-  const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+  const sizes = ["Bytes", "KB", "MB", "GB"];
   const i = Math.floor(Math.log(bytes) / Math.log(k));
 
-  return Math.round((bytes / Math.pow(k, i)) * 100) / 100 + ' ' + sizes[i];
+  return Math.round((bytes / Math.pow(k, i)) * 100) / 100 + " " + sizes[i];
 }

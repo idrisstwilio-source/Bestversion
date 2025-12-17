@@ -1,9 +1,9 @@
-import React, { useRef, useEffect } from 'react';
-import QRCodeStyling from 'qr-code-styling';
-import JSZip from 'jszip';
-import { Download } from 'lucide-react';
-import { useToast } from '@/hooks/use-toast';
-import { downloadFile } from '@/lib/mobile-download';
+import React, { useRef, useEffect } from "react";
+import QRCodeStyling from "qr-code-styling";
+import JSZip from "jszip";
+import { Download } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
+import { downloadFile } from "@/lib/mobile-download";
 
 interface QRCodeDownloadProps {
   userId: string;
@@ -27,8 +27,8 @@ export function QRCodeDownload({ userId, userName }: QRCodeDownloadProps) {
         margin: 10,
         qrOptions: {
           typeNumber: 0,
-          mode: 'Byte',
-          errorCorrectionLevel: 'H',
+          mode: "Byte",
+          errorCorrectionLevel: "H",
         },
         imageOptions: {
           hideBackgroundDots: true,
@@ -36,25 +36,25 @@ export function QRCodeDownload({ userId, userName }: QRCodeDownloadProps) {
           margin: 0,
         },
         dotsOptions: {
-          color: '#1F2937',
-          type: 'rounded',
+          color: "#1F2937",
+          type: "rounded",
         },
         backgroundOptions: {
-          color: '#FFFFFF',
+          color: "#FFFFFF",
         },
         cornersSquareOptions: {
-          color: '#1F2937',
-          type: 'extra-rounded',
+          color: "#1F2937",
+          type: "extra-rounded",
         },
         cornersDotOptions: {
-          color: '#1F2937',
-          type: 'dot',
+          color: "#1F2937",
+          type: "dot",
         },
       });
     }
 
     if (containerRef.current && qrRef.current) {
-      containerRef.current.innerHTML = '';
+      containerRef.current.innerHTML = "";
       qrRef.current.append(containerRef.current);
     }
   }, [userId]);
@@ -65,8 +65,8 @@ export function QRCodeDownload({ userId, userName }: QRCodeDownloadProps) {
 
       if (!qrRef.current) {
         toast({
-          title: 'Erreur',
-          description: 'Impossible de générer le code QR',
+          title: "Erreur",
+          description: "Impossible de générer le code QR",
         });
         return;
       }
@@ -75,9 +75,9 @@ export function QRCodeDownload({ userId, userName }: QRCodeDownloadProps) {
       const zip = new JSZip();
 
       // Get QR code as PNG blob
-      const qrBlob = await qrRef.current.getRawData('png');
+      const qrBlob = await qrRef.current.getRawData("png");
       if (qrBlob) {
-        zip.file('qr.png', qrBlob);
+        zip.file("qr.png", qrBlob);
       }
 
       // Create info.txt
@@ -85,8 +85,8 @@ export function QRCodeDownload({ userId, userName }: QRCodeDownloadProps) {
 ========================
 
 ID Utilisateur: ${userId}
-${userName ? `Nom/Rôle: ${userName}` : ''}
-Date Création: ${new Date().toLocaleString('fr-FR')}
+${userName ? `Nom/Rôle: ${userName}` : ""}
+Date Création: ${new Date().toLocaleString("fr-FR")}
 
 Ce code QR peut être utilisé pour:
 - Accélérer l'accès à votre compte
@@ -98,21 +98,21 @@ Instructions:
 2. Conservez ce fichier dans un lieu sûr
 3. Utilisez votre ID pour vous connecter
 `;
-      zip.file('info.txt', infoContent);
+      zip.file("info.txt", infoContent);
 
       // Generate and download ZIP
-      const content = await zip.generateAsync({ type: 'blob' });
+      const content = await zip.generateAsync({ type: "blob" });
       downloadFile(content, `infos-${userId}.zip`);
 
       toast({
-        title: 'Succès',
-        description: 'Fichier téléchargé avec succès',
+        title: "Succès",
+        description: "Fichier téléchargé avec succès",
       });
     } catch (error) {
-      console.error('Download failed:', error);
+      console.error("Download failed:", error);
       toast({
-        title: 'Erreur',
-        description: 'Erreur lors du téléchargement',
+        title: "Erreur",
+        description: "Erreur lors du téléchargement",
       });
     } finally {
       setIsDownloading(false);
@@ -123,15 +123,13 @@ Instructions:
     <div className="w-full space-y-4 md:space-y-6">
       {/* QR Code Display - Responsive */}
       <div className="flex justify-center p-4 md:p-6 bg-white rounded-lg border border-slate-200">
-        <div 
-          ref={containerRef}
-          className="flex items-center justify-center"
-        />
+        <div ref={containerRef} className="flex items-center justify-center" />
       </div>
 
       {/* Info Text */}
       <p className="text-sm text-slate-600 text-center">
-        Scannez ce code QR avec votre téléphone pour accéder rapidement à votre compte
+        Scannez ce code QR avec votre téléphone pour accéder rapidement à votre
+        compte
       </p>
 
       {/* Download Button - Full width on mobile */}
@@ -142,7 +140,7 @@ Instructions:
       >
         <Download className="w-5 h-5 flex-shrink-0" />
         <span className="text-center">
-          {isDownloading ? 'Téléchargement...' : 'Télécharger infos.zip'}
+          {isDownloading ? "Téléchargement..." : "Télécharger infos.zip"}
         </span>
       </button>
     </div>

@@ -11,14 +11,21 @@ This document outlines the mobile experience improvements and QR code functional
 Added comprehensive meta tags for optimal mobile rendering:
 
 ```html
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5.0, user-scalable=yes" />
+<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5.0, user-scalable=yes"
+/>
 <meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta
+  name="apple-mobile-web-app-status-bar-style"
+  content="black-translucent"
+/>
 <meta name="apple-mobile-web-app-title" content="SHM Portal" />
 <meta name="theme-color" content="#6D28D9" />
 ```
 
 **Benefits:**
+
 - `viewport-fit=cover`: Supports devices with notches (iPhone X, etc.)
 - `apple-mobile-web-app-capable`: Allows iOS users to add app to home screen
 - Proper color theming for Android browser UI
@@ -26,24 +33,29 @@ Added comprehensive meta tags for optimal mobile rendering:
 ### 2. CSS Mobile Optimizations (`client/global.css`)
 
 #### Touch Target Optimization
+
 - Minimum button height: 44px (iOS HIG standard)
 - Adequate padding for easy touch interaction
 - Visual feedback with active states
 
 #### Input Field Improvements
+
 - Base font size (16px) prevents iOS auto-zoom on focus
 - Improved padding for mobile input fields
 - Better mobile form usability
 
 #### Safe Area Support
+
 - Respects device safe areas (notches, home indicators)
 - Padding automatically applied on devices with edge-to-edge displays
 
 #### Font Rendering
+
 - `-webkit-font-smoothing: antialiased` for smoother text on mobile
 - `-moz-osx-font-smoothing: grayscale` for Firefox on macOS
 
 #### Responsive Spacing
+
 - Adjusted font sizes for screens < 640px
 - Better readability on small devices
 - Mobile-first design approach
@@ -67,20 +79,23 @@ Mobile (< 640px)     Tablet (640-1024px)    Desktop (> 1024px)
 #### 1. QRCodeDownload Component (`client/components/qr/QRCodeDownload.tsx`)
 
 A mobile-optimized component that:
+
 - Generates a QR code encoding the user ID
 - Provides download functionality for infos.zip
 - Displays responsive layout based on screen size
 - Includes helpful instructions
 
 **Props:**
+
 ```typescript
 interface QRCodeDownloadProps {
-  userId: string;      // The user's unique ID
-  userName?: string;   // Optional: user name or role
+  userId: string; // The user's unique ID
+  userName?: string; // Optional: user name or role
 }
 ```
 
 **Features:**
+
 - Responsive QR code sizing (fits mobile screens)
 - Mobile-optimized download button
 - User-friendly status messages
@@ -91,24 +106,28 @@ interface QRCodeDownloadProps {
 Handles platform-specific download mechanisms:
 
 #### iOS Support
+
 - Tries to use Share API (iOS 13+) for native sharing
 - Fallback to standard download mechanism
 - Works with iOS Files app and cloud storage services
 
 #### Android Support
+
 - Standard blob download with proper MIME types
 - Automatic file naming
 
 #### Desktop Support
+
 - Standard download mechanism
 - Compatible with all modern browsers
 
 **Key Functions:**
+
 ```typescript
-downloadFile(blob, filename)   // Main download function
-getMimeType(filename)          // Get MIME type for file
-canDownload()                  // Check device capability
-formatFileSize(bytes)          // Format file size display
+downloadFile(blob, filename); // Main download function
+getMimeType(filename); // Get MIME type for file
+canDownload(); // Check device capability
+formatFileSize(bytes); // Format file size display
 ```
 
 ### 3. Success Page Updates (`client/pages/CompteCree.tsx`)
@@ -161,18 +180,21 @@ Instructions:
 ## Browser Compatibility
 
 ### iOS (Safari)
+
 - ✅ iOS 11+: Supported
 - ✅ Share API (iOS 13+): Enhanced functionality
 - ✅ Safe area insets: Proper rendering with notch
 - ✅ Web app mode: Can be added to home screen
 
 ### Android (Chrome, Firefox, Samsung Internet)
+
 - ✅ Android 5+: Supported
 - ✅ Download API: Full support
 - ✅ Share API: Android 6+
 - ✅ Web app capability: Can be added to home screen
 
 ### Desktop
+
 - ✅ All modern browsers (Chrome, Firefox, Safari, Edge)
 - ✅ Standard download mechanism
 - ✅ Full responsive layout
@@ -180,16 +202,19 @@ Instructions:
 ## Performance Optimizations
 
 ### QR Code Rendering
+
 - Canvas-based rendering (faster than SVG)
 - Responsive sizing based on viewport
 - Lazy loading of qrcode.react library
 
 ### Download Handling
+
 - Async blob processing
 - Efficient ZIP compression
 - Platform-specific optimization
 
 ### Mobile CSS
+
 - Hardware acceleration with transforms
 - Minimal layout shifts
 - Optimized touch interactions
@@ -197,12 +222,14 @@ Instructions:
 ## Accessibility Features
 
 ### Mobile
+
 - **Touch Targets**: Minimum 44x44px (iOS standard)
 - **Text Sizing**: Base 16px prevents iOS zoom
 - **Focus States**: Clear visual feedback
 - **Color Contrast**: WCAG AA compliant
 
 ### Responsive Text
+
 - Headings scale appropriately
 - Body text readable at all sizes
 - Line height optimized for mobile
@@ -225,6 +252,7 @@ Instructions:
    - Continue to login
 
 ### On iOS
+
 ```
 1. User taps "Télécharger infos.zip"
 2. Share sheet appears (if Share API available)
@@ -233,6 +261,7 @@ Instructions:
 ```
 
 ### On Android
+
 ```
 1. User taps "Télécharger infos.zip"
 2. File downloads to Downloads folder
@@ -243,6 +272,7 @@ Instructions:
 ## Testing Checklist
 
 ### Mobile Testing
+
 - [ ] Test on iOS 12+ (Safari and Web App mode)
 - [ ] Test on Android 5+ (Chrome)
 - [ ] Test on various screen sizes (iPhone SE, iPhone 12 Pro Max, etc.)
@@ -250,6 +280,7 @@ Instructions:
 - [ ] Test on devices without home buttons (swipe to home)
 
 ### QR Code Testing
+
 - [ ] QR code generation works
 - [ ] QR code scans correctly
 - [ ] Download creates valid ZIP file
@@ -257,6 +288,7 @@ Instructions:
 - [ ] File naming includes user ID
 
 ### Responsive Testing
+
 - [ ] Layout adapts to all viewport sizes
 - [ ] Touch targets are adequate (min 44px)
 - [ ] Text is readable without zooming
@@ -264,6 +296,7 @@ Instructions:
 - [ ] Buttons are easy to tap
 
 ### Download Testing
+
 - [ ] iOS: Share sheet appears or download works
 - [ ] Android: File appears in Downloads folder
 - [ ] Desktop: Standard download works
@@ -294,6 +327,7 @@ Instructions:
 ```
 
 ### Existing Dependencies Used
+
 - `react`: UI framework
 - `react-router-dom`: Routing
 - `lucide-react`: Icons
@@ -302,24 +336,28 @@ Instructions:
 ## Troubleshooting
 
 ### iOS: File not downloading
+
 - Ensure user is not in private browsing mode
 - Check Safari privacy settings
 - Try Share API method (iOS 13+)
 - Use alternative browser if Safari fails
 
 ### Android: Download blocked
+
 - Check browser download settings
 - Verify sufficient storage space
 - Ensure app has storage permissions
 - Try different browser if Chrome fails
 
 ### QR Code: Not generating
+
 - Verify user ID is provided
 - Check browser console for errors
 - Ensure JavaScript is enabled
 - Verify canvas support in browser
 
 ### Layout Issues on Mobile
+
 - Clear browser cache
 - Use mobile device emulator (DevTools)
 - Test on multiple devices
