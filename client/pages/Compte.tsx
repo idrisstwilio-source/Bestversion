@@ -404,7 +404,7 @@ export default function Compte() {
                   </div>
 
                   <div className="mt-2">
-                    <p className="text-sm text-slate-500">{t('first_name')}</p>
+                    <p className="text-sm text-slate-500">{t('tutor_first_name_bilingual')}</p>
                     {!editingTutor ? (
                       <p className="font-medium">
                         {(displayUser as any).tutor?.prenom || "—"}
@@ -422,7 +422,7 @@ export default function Compte() {
                       />
                     )}
 
-                    <p className="text-sm text-slate-500 mt-3">{t('last_name')}</p>
+                    <p className="text-sm text-slate-500 mt-3">{t('tutor_last_name_bilingual')}</p>
                     {!editingTutor ? (
                       <p className="font-medium">
                         {(displayUser as any).tutor?.nom || "—"}
