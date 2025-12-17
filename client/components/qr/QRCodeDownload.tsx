@@ -1,5 +1,5 @@
-import React, { useRef } from 'react';
-import { QRCode } from 'qrcode.react';
+import React, { useRef, useEffect } from 'react';
+import QRCodeStyling from 'qr-code-styling';
 import JSZip from 'jszip';
 import { Download } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
@@ -11,17 +11,59 @@ interface QRCodeDownloadProps {
 }
 
 export function QRCodeDownload({ userId, userName }: QRCodeDownloadProps) {
-  const qrRef = useRef<HTMLDivElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const qrRef = useRef<QRCodeStyling | null>(null);
   const { toast } = useToast();
   const [isDownloading, setIsDownloading] = React.useState(false);
+
+  // Initialize QR code
+  useEffect(() => {
+    if (!qrRef.current) {
+      qrRef.current = new QRCodeStyling({
+        width: 256,
+        height: 256,
+        data: userId,
+        image: undefined,
+        margin: 10,
+        qrOptions: {
+          typeNumber: 0,
+          mode: 'Byte',
+          errorCorrectionLevel: 'H',
+        },
+        imageOptions: {
+          hideBackgroundDots: true,
+          imageSize: 0.4,
+          margin: 0,
+        },
+        dotsOptions: {
+          color: '#1F2937',
+          type: 'rounded',
+        },
+        backgroundOptions: {
+          color: '#FFFFFF',
+        },
+        cornersSquareOptions: {
+          color: '#1F2937',
+          type: 'extra-rounded',
+        },
+        cornersDotOptions: {
+          color: '#1F2937',
+          type: 'dot',
+        },
+      });
+    }
+
+    if (containerRef.current && qrRef.current) {
+      containerRef.current.innerHTML = '';
+      qrRef.current.append(containerRef.current);
+    }
+  }, [userId]);
 
   const handleDownload = async () => {
     try {
       setIsDownloading(true);
 
-      // Generate QR code image
-      const canvas = qrRef.current?.querySelector('canvas');
-      if (!canvas) {
+      if (!qrRef.current) {
         toast({
           title: 'Erreur',
           description: 'Impossible de générer le code QR',
@@ -32,17 +74,18 @@ export function QRCodeDownload({ userId, userName }: QRCodeDownloadProps) {
       // Create ZIP file
       const zip = new JSZip();
 
-      // Convert canvas to blob and add to ZIP
-      canvas.toBlob((blob) => {
-        if (blob) {
-          zip.file('qr.png', blob);
+      // Get QR code as PNG blob
+      const qrBlob = await qrRef.current.getRawData('png');
+      if (qrBlob) {
+        zip.file('qr.png', qrBlob);
+      }
 
-          // Create info.txt
-          const infoContent = `Informations de Compte
+      // Create info.txt
+      const infoContent = `Informations de Compte
 ========================
 
 ID Utilisateur: ${userId}
-${userName ? `Nom: ${userName}` : ''}
+${userName ? `Nom/Rôle: ${userName}` : ''}
 Date Création: ${new Date().toLocaleString('fr-FR')}
 
 Ce code QR peut être utilisé pour:
@@ -55,17 +98,15 @@ Instructions:
 2. Conservez ce fichier dans un lieu sûr
 3. Utilisez votre ID pour vous connecter
 `;
-          zip.file('info.txt', infoContent);
+      zip.file('info.txt', infoContent);
 
-          // Generate and download ZIP
-          zip.generateAsync({ type: 'blob' }).then((content) => {
-            downloadFile(content, `infos-${userId}.zip`);
-            toast({
-              title: 'Succès',
-              description: 'Fichier téléchargé avec succès',
-            });
-          });
-        }
+      // Generate and download ZIP
+      const content = await zip.generateAsync({ type: 'blob' });
+      downloadFile(content, `infos-${userId}.zip`);
+
+      toast({
+        title: 'Succès',
+        description: 'Fichier téléchargé avec succès',
       });
     } catch (error) {
       console.error('Download failed:', error);
@@ -82,19 +123,10 @@ Instructions:
     <div className="w-full space-y-4 md:space-y-6">
       {/* QR Code Display - Responsive */}
       <div className="flex justify-center p-4 md:p-6 bg-white rounded-lg border border-slate-200">
-        <div
-          ref={qrRef}
-          className="flex items-center justify-center w-full max-w-xs"
-        >
-          <QRCode
-            value={userId}
-            size={Math.min(window.innerWidth - 48, 256)}
-            level="H"
-            includeMargin
-            renderAs="canvas"
-            className="w-full h-auto"
-          />
-        </div>
+        <div 
+          ref={containerRef}
+          className="flex items-center justify-center"
+        />
       </div>
 
       {/* Info Text */}
