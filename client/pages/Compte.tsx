@@ -3,7 +3,6 @@ import AuthenticatedLayout from "@/components/layout/AuthenticatedLayout";
 import { useAuth } from "@/lib/auth";
 import { Link } from "react-router-dom";
 import { getApiUrl } from "@/lib/api";
-import { useState, useEffect } from "react";
 
 export default function Compte() {
   const { user } = useAuth();
