@@ -345,9 +345,13 @@ export default function Register() {
           {step === 4 && (
             <div>
               <h3 className="font-semibold text-lg mb-3">{t('tutor_data_title')}</h3>
-              <div className="grid gap-2">
-                <div className="grid grid-cols-2 gap-2">
+              <div className="grid gap-4">
+                <div className="grid gap-2">
+                  <label className="text-sm font-medium text-slate-700">{t('tutor_first_name_bilingual')}</label>
                   <input placeholder={t('tutor_first_name')} className="h-11 rounded-md border border-slate-200 bg-white px-3" onChange={(e) => update({ tutor: { ...(draft as any).tutor, prenom: e.target.value } })} />
+                </div>
+                <div className="grid gap-2">
+                  <label className="text-sm font-medium text-slate-700">{t('tutor_last_name_bilingual')}</label>
                   <input placeholder={t('tutor_last_name')} className="h-11 rounded-md border border-slate-200 bg-white px-3" onChange={(e) => update({ tutor: { ...(draft as any).tutor, nom: e.target.value } })} />
                 </div>
                 <div className="grid grid-cols-2 gap-2">
